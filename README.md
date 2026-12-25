@@ -1,66 +1,19 @@
-## Foundry
+# Aave V3 flash loan
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A [Solidity receiver](src/FlashLoanReceiver.sol) borrows USDC from Aave V3 and
+approves repayment of the loan plus the premium in the same transaction.
 
-Foundry consists of:
+The [Foundry test](test/FlashLoanTest.t.sol) borrows 1,000,000 USDC on a local
+fork of Ethereum mainnet. In one run, the receiver started with 1,000 USDC
+and had 500 USDC left after paying the premium.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Run the fork test
 
-## Documentation
+Install Foundry and set `MAINNET_RPC_URL` to an Ethereum mainnet RPC endpoint.
 
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```sh
+git submodule update --init --recursive
+forge test --match-test test_FlashLoanUSDC -vv
 ```
 
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+The test prints the balances and premium paid. It broadcasts no transactions.
