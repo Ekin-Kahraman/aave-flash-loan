@@ -17,7 +17,12 @@ contract FlashLoanTest is Test {
     FlashLoanReceiver receiver;
 
     function setUp() public {
-        vm.createSelectFork(vm.envString("MAINNET_RPC_URL"));
+        string memory rpcUrl = vm.envString("MAINNET_RPC_URL");
+        if (vm.envExists("MAINNET_FORK_BLOCK")) {
+            vm.createSelectFork(rpcUrl, vm.envUint("MAINNET_FORK_BLOCK"));
+        } else {
+            vm.createSelectFork(rpcUrl);
+        }
         receiver = new FlashLoanReceiver(POOL);
     }
 
