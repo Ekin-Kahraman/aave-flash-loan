@@ -33,18 +33,15 @@ contract FlashLoanReceiver {
     }
 
     /// @notice Initiate a flash loan
-    function executeFlashLoan(
-        address asset,
-        uint256 amount,
-        bytes calldata params
-    ) external onlyOwner {
-        IPool(POOL).flashLoanSimple(
-            address(this),
-            asset,
-            amount,
-            params,
-            0 // referral code
-        );
+    function executeFlashLoan(address asset, uint256 amount, bytes calldata params) external onlyOwner {
+        IPool(POOL)
+            .flashLoanSimple(
+                address(this),
+                asset,
+                amount,
+                params,
+                0 // referral code
+            );
     }
 
     /// @notice Aave calls this back after sending funds
@@ -52,9 +49,12 @@ contract FlashLoanReceiver {
         address asset,
         uint256 amount,
         uint256 premium,
-        address /* initiator */,
-        bytes calldata /* params */
-    ) external returns (bool) {
+        address, // initiator
+        bytes calldata // params
+    )
+        external
+        returns (bool)
+    {
         if (msg.sender != POOL) revert NotPool();
 
         // === YOUR LOGIC HERE ===

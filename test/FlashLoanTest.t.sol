@@ -22,11 +22,11 @@ contract FlashLoanTest is Test {
     }
 
     function test_FlashLoanUSDC() public {
-        uint256 borrowAmount = 1_000_000 * 10**6; // 1,000,000 USDC
+        uint256 borrowAmount = 1_000_000 * 10 ** 6; // 1,000,000 USDC
 
         // Pre-fund the contract with a small amount to cover the premium
         // Aave V3 flash loan premium is typically 0.05% — for 1M USDC, that's 500 USDC
-        uint256 premiumBuffer = 1_000 * 10**6; // 1,000 USDC, plenty for the premium
+        uint256 premiumBuffer = 1_000 * 10 ** 6; // 1,000 USDC, plenty for the premium
 
         vm.prank(USDC_WHALE);
         IERC20(USDC).transfer(address(receiver), premiumBuffer);
